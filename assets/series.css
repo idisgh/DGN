@@ -28,8 +28,8 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
   display: inline-flex;
   align-items: center;
   gap: 11px;
-  font: 950 26px/1 system-ui, sans-serif;
-  letter-spacing: -.065em;
+  font: 400 29px/1 var(--display-font);
+  letter-spacing: -.035em;
 }
 .brand img { display: block; }
 .hero {
@@ -154,7 +154,7 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
 @media (max-width: 620px) {
   .wrap { width: calc(100% - 32px); }
   .site-header { min-height: 64px; }
-  .brand { font-size: 23px; gap: 8px; }
+  .brand { font-size: 25px; gap: 8px; }
   .brand img { width: 39px; height: auto; }
   .hero { min-height: 485px; align-items: end; border-radius: 17px; }
   .hero-art { height: 75%; object-position: right center; }
