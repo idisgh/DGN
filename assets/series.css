@@ -5,18 +5,20 @@
   --muted: #bcbdd1;
   --gold: #ffd773;
   --hairline: #ffffff26;
+  --display-font: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --body-font: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: radial-gradient(ellipse at 50% 10%, #232341, var(--ink) 62%);
   color: var(--paper);
-  font: 600 16px/1.55 "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font: 500 16px/1.55 var(--body-font);
   word-break: keep-all;
   overflow-wrap: break-word;
 }
 h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--display-font); font-weight: 400; }
 a { color: inherit; text-decoration: none; }
 a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
 .wrap { width: min(1228px, calc(100% - 96px)); margin-inline: auto; }
@@ -30,17 +32,6 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
   letter-spacing: -.065em;
 }
 .brand img { display: block; }
-.site-header nav a {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 13px;
-  border: 1px solid var(--hairline);
-  border-radius: 999px;
-  font-size: 14px;
-}
-.site-header nav a:hover { background: #ffffff13; }
-
 .hero {
   position: relative;
   isolation: isolate;
@@ -75,30 +66,15 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
 .hero h1 {
   margin: 14px 0 15px;
   font-size: clamp(44px, 5.4vw, 76px);
-  font-weight: 950;
   line-height: 1.08;
-  letter-spacing: -.075em;
+  letter-spacing: -.04em;
   text-shadow: 0 4px 22px #0b1025a0;
 }
 .hero h1 em { color: var(--gold); font-style: normal; }
 .intro { color: #ececf3; font-size: clamp(15px, 1.45vw, 18px); }
-.hero-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 18px;
-  margin-top: 26px;
-  padding: 11px 20px;
-  border-radius: 11px;
-  background: var(--gold);
-  color: #242137;
-  font-weight: 900;
-  box-shadow: 0 4px 0 #af8050;
-}
-.hero-button:hover { background: #ffe59d; }
-
-.episodes { padding: clamp(40px, 6vw, 70px) 0 46px; scroll-margin-top: 22px; }
+.episodes { padding: clamp(40px, 6vw, 70px) 0 46px; }
 .section-heading { margin-bottom: 22px; }
-.section-heading h2 { font-size: clamp(30px, 4vw, 43px); letter-spacing: -.055em; line-height: 1.15; }
+.section-heading h2 { font-size: clamp(30px, 4vw, 43px); letter-spacing: -.035em; line-height: 1.15; }
 .section-heading p { margin-top: 7px; color: var(--muted); }
 .episode-list {
   display: grid;
@@ -143,7 +119,7 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
   letter-spacing: .025em;
 }
 .episode-copy { display: flex; flex: 1; flex-direction: column; padding: 17px 17px 15px; }
-.episode-copy h3 { font-size: clamp(22px, 2.15vw, 29px); letter-spacing: -.05em; line-height: 1.22; }
+.episode-copy h3 { font-size: clamp(22px, 2.15vw, 29px); letter-spacing: -.035em; line-height: 1.22; }
 .episode-copy p { margin: 8px 0 17px; color: var(--muted); font-size: 15px; }
 .play {
   display: flex;
@@ -157,6 +133,13 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
   color: var(--accent);
   font-size: 14px;
   font-weight: 900;
+}
+.play-arrow {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: url("https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-right.svg") center / contain no-repeat;
 }
 .episode:hover .play { color: var(--ink); background: var(--accent); }
 
@@ -178,7 +161,6 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
   .hero::before { background: linear-gradient(0deg, #0b1025 16%, #0b1025f8 27%, #0b10258f 54%, transparent 85%); }
   .hero-copy { padding: 28px 21px; }
   .hero h1 { font-size: clamp(36px, 9vw, 50px); }
-  .hero-button { margin-top: 20px; }
   .desktop-break { display: none; }
   .section-heading p { font-size: 14px; }
   .episode-list { gap: 12px; }
@@ -192,6 +174,5 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
   .episode-list { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   .episode { transition: none; }
 }
